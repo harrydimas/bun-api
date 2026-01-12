@@ -1,34 +1,34 @@
 // import { sql } from 'bun'
 import { db } from './db'
-import { users, type UserRequest } from './users.entity'
+import { userEntity, type UserRequest } from './users.entity'
 import { and, eq, isNull } from 'drizzle-orm'
 
 async function getUsers() {
   // return sql`SELECT id, name, email, created_at, updated_at FROM users WHERE deleted_at IS NULL`.then((datas) => datas || null);
   return db
     .select({
-      id: users.id,
-      name: users.name,
-      email: users.email,
-      createdAt: users.createdAt,
-      updatedAt: users.updatedAt,
+      id: userEntity.id,
+      name: userEntity.name,
+      email: userEntity.email,
+      createdAt: userEntity.createdAt,
+      updatedAt: userEntity.updatedAt,
     })
-    .from(users)
-    .where(isNull(users.deletedAt))
+    .from(userEntity)
+    .where(isNull(userEntity.deletedAt))
 }
 
 async function getUser(id: number) {
   // return sql`SELECT id, name, email, created_at, updated_at FROM users WHERE id = ${id} AND deleted_at IS NULL`.then((datas) => datas[0] || null);
   return db
     .select({
-      id: users.id,
-      name: users.name,
-      email: users.email,
-      createdAt: users.createdAt,
-      updatedAt: users.updatedAt,
+      id: userEntity.id,
+      name: userEntity.name,
+      email: userEntity.email,
+      createdAt: userEntity.createdAt,
+      updatedAt: userEntity.updatedAt,
     })
-    .from(users)
-    .where(and(eq(users.id, id), isNull(users.deletedAt)))
+    .from(userEntity)
+    .where(and(eq(userEntity.id, id), isNull(userEntity.deletedAt)))
     .then((datas) => datas[0] || null)
 }
 
@@ -36,17 +36,17 @@ async function addUser(userRequest: UserRequest) {
   const { name, email } = userRequest
   // return sql`INSERT INTO users (name, email, created_at, updated_at) VALUES (${name}, ${email}, NOW(), NOW()) RETURNING id, name, email, created_at, updated_at`.then((datas) => datas[0] || null);
   return db
-    .insert(users)
+    .insert(userEntity)
     .values({
       name,
       email,
     })
     .returning({
-      id: users.id,
-      name: users.name,
-      email: users.email,
-      createdAt: users.createdAt,
-      updatedAt: users.updatedAt,
+      id: userEntity.id,
+      name: userEntity.name,
+      email: userEntity.email,
+      createdAt: userEntity.createdAt,
+      updatedAt: userEntity.updatedAt,
     })
     .then((datas) => datas[0] || null)
 }
@@ -59,26 +59,26 @@ async function updateUser(id: number, userRequest: UserRequest) {
     return null
   }
   return db
-    .update(users)
+    .update(userEntity)
     .set({
       name,
       email,
       updatedAt: new Date(),
     })
-    .where(eq(users.id, id))
+    .where(eq(userEntity.id, id))
     .returning({
-      id: users.id,
-      name: users.name,
-      email: users.email,
-      createdAt: users.createdAt,
-      updatedAt: users.updatedAt,
+      id: userEntity.id,
+      name: userEntity.name,
+      email: userEntity.email,
+      createdAt: userEntity.createdAt,
+      updatedAt: userEntity.updatedAt,
     })
     .then((datas) => datas[0] || null)
 }
 
 async function deleteUser(id: number) {
   // sql`UPDATE users SET deleted_at = NOW() WHERE id = ${id}`;
-  await db.update(users).set({ deletedAt: new Date() }).where(eq(users.id, id))
+  await db.update(userEntity).set({ deletedAt: new Date() }).where(eq(userEntity.id, id))
   return id
 }
 
