@@ -1,6 +1,6 @@
 import type { BunRequest } from 'bun'
 import { addUser, deleteUser, getUser, getUsers, updateUser } from './users.service'
-import type { UserRequest } from './users.entity';
+import type { UserRequest } from './users.entity'
 
 export const usersRouter = {
   '/api/users': {
